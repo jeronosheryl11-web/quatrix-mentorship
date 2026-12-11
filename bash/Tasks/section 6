@@ -1,0 +1,105 @@
+ ## Section 6: Archives, Downloads, and Utilities
+ 
+1. Create archive_test folder
+ ```
+mkdir -p archive_test
+cp .sampledata/100{1..5}_*.txt archive_test/
+```
+ 
+2. gzip archive and list without extracting
+ ```
+tar -czf students.tar.gz archive_test
+tar -tzf students.tar.gz
+```
+- t = list (the z is optional on modern tar)
+ 
+3. Extract into another folder
+ ```
+mkdir restore_test
+tar -xzf students.tar.gz -C restore_test
+```
+- creates restore_test and extract the archive into it.
+```
+tree -L 2 restore_test
+```
+- shows restore_test/archive_test/...
+ 
+-C changes into that folder before extracting; the folder must already exist.
+ 
+4. bzip2 and xz
+- bzip2 (-j)
+```
+tar -cjf students.tar.bz2 archive_test
+```
+- xz (-J, capital)
+```
+tar -cJf students.tar.xz archive_test
+```
+`ls -lh students.tar.*` - to check which of three is the largest.
+ 
+ 
+5. wget twice
+ ```
+wget https://example.com/index.html   
+```
+- keeps the remote name
+```
+wget -O renamed_page.html https://example.com/index.html
+ ```
+ - it changes the remote name
+6. Fake log
+ ```
+for i in 1 2 3 4 5 6; do echo "line $i error: disk $i" >> app.log; done
+```
+- app.log is created
+```
+grep -C 1 "line 3" app.log
+```
+- line 3 plus 1 line before and after
+```
+grep 4 app.log | wc -l 
+```
+- 1  (only "line 4 error: disk 4")
+```
+tail -n 2 app.log
+```
+-  last two lines
+ 
+7. Sort and compare
+ ```
+ls ~/Documents | sort    > sorted.txt
+ls ~/Documents | sort -r > reverse.txt
+diff sorted.txt reverse.txt
+diff -y sorted.txt reverse.txt
+```
+-  side by side, easier to read
+ 
+- ls already sorts its output, so sort mostly changes nothing. The interesting differences come from sort -r. `LC_ALL=C`sort sorts uppercase before lowercase if you want to see locale effects.
+ 
+8. Alias
+```
+alias ll='ls -l'
+```
+- permanent
+```
+echo "alias ll='ls -l'" >> ~/.zshrc
+```
+- or `~/.bashrc` if you use bashsource `~/.zshrc`or just open a new terminal
+```
+alias ll 
+```
+ - confirms the definition
+ 
+9. History
+ ```
+history | tail -n 5
+```
+- last 5 commands
+```
+history | grep tar
+```
+-  bash: all earlier tar commands
+```
+history 1 | grep tar
+```
+- zsh: "1" means "from the first entry", otherwise only ~16 lines are shown

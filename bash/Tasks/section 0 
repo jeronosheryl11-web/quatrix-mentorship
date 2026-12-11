@@ -1,0 +1,67 @@
+# Section 0: Paths (absolute, relative)
+ 
+## Setup
+ ```
+Plain Text
+mkdir -p ~/Documents/bash-sandbox/paths/{reports/2024,reports/2025,archive,inbox}
+touch ~/Documents/bash-sandbox/paths/inbox/{a.txt,b.txt,c.log} \
+      ~/Documents/bash-sandbox/paths/reports/2024/{jan,feb}.txt
+tree ~/Documents/bash-sandbox/paths
+ ```
+Key idea: a path starting with `/`or `~` is **absolute**. Anything else is **relative to your current directory**. `.` is here, `..` is the parent.
+ 
+**A. Start with** `cd ~/Documents/bash-sandbox/paths/inbox`
+ 
+|#|Task|Answer
+|---|---|---|
+|1|Print current directory|`pwd`|
+|2|List `reports/2024` (relative)|`ls ../reports/2024`|
+|3|Same folder (absolute)|`ls ~/Documents/bash-sandbox/paths/reports/2024`|
+|4|Copy `a.txt` into archive|`cp a.txt ../archive/`|
+|5|Move `jan.txt` into `reports/2025`|`mv ../reports/2024/jan.txt ../reports/2025/`|
+|6|Create `reports/2026`|`mkdir ../reports/2026`|
+|7|Show structure of whole paths|`tree ..`|
+|8|Copy `feb.txt` here as `february.txt`|`cp ../reports/2024/feb.txt ./february.txt`|
+
+Run `pwd` before and after each; it should always print `.../paths/inbox`.
+ 
+**B. After a plain** `cd` **(home), no more** `cd`
+ 
+Plain Text
+```
+9 ls Documents/bash-sandbox/paths/inbox
+# 10 (one command, wildcard)cp Documents/bash-sandbox/paths/inbox/*.txt Documents/bash-sandbox/paths/archive/
+# 11 folders in ~/Documents with "sandbox" in the namels -d ~/Documents/*sandbox*/
+ ```
+The trailing `/`in #11 makes the wildcard match only directories. `-d`stops ls from listing the folder's contents.
+ 
+**C.After** `cd /tmp`
+ 
+12 .`ls Documents` fails because `Documents` is relative, so the shell looks for `/tmp/Documents`, which doesn't exist. Correct: `ls ~/Documents` (or `ls /home/<you>/Documents`).
+
+13 .`cp ~/Documents/bash-sandbox/paths/inbox/c.log .` (the `.` means "the folder I'm in").
+
+14. `rm c.log`
+ 
+**D. Home directory tidiness**
+ 
+Plain Text
+```
+15 (cwd is home)touch ~/Documents/bash-sandbox/todo.txt
+16 loose files in homefind ~ -maxdepth 1 -type f               # includes hidden dotfiles (many are normal)find ~ -maxdepth 1 -type f ! -name '.*'  # visible files onlyls -lA ~ | grep '^-'                     # alternative: lines starting with '-' are files# 17cd /etc;                         pwd   # /etccd ~/Documents/bash-sandbox;     pwd   # .../bash-sandboxcd -;                            pwd   # back to /etc (cd - also prints the path)cd -;                            pwd   # back to bash-sandboxcd;                              pwd   # home
+``` 
+`cd ..` jumps to the **previous** directory. Plain `cd` goes **home**.
+ 
+**E. What is wrong? (cwd = `/home/jdoe/Documents/bash-sandbox`)**
+ 
+|#|Problem|Fix|
+|---|---|---|
+|18|`ls /Documents/quatrix`: the leading `/` means from the filesystem root, and `/Documents` doesn't exist|`ls ~/Documents/quatrix` or `ls ../quatrix`|
+|19|`career` doesn't exist, so `cp` creates a file named `career` containing the README (no error!)|`mkdir -p ~/Documents/career` first, then `cp ~/Documents/git/mentor/README.md ~/Documents/career/`. The trailing `/` makes `cp` fail loudly if it isn't a directory|
+|20|Quotes stop `~` expanding, so it looks for a folder literally named `~`|`cat ~/Documents/bash-sandbox/todo.txt or cat "$HOME/Documents/bash-sandbox/todo.txt"`|
+|21|`career/` is relative, so it means `.../bash-sandbox/career/`, which doesn't exist|`mv ~/Downloads/cv.pdf ~/Documents/career/ (or ../career/`)
+
+
+ 
+
+

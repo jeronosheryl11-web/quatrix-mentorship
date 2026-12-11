@@ -1,0 +1,77 @@
+ 
+## Section 5: Searching .test.student.csv
+ 
+- awk -F';' splits on semicolons, so `$1=ID`, `$2=Name`, `$3=Phone`, `$4=CountyID`, `$5=SchoolID`, `$6=Email`.
+ 
+1. Phone starts with 072
+ ```
+awk -F';' '$3 ~ /^072/' .test.student.csv
+ ```
+2. Count @gmail.com addresses
+ ```
+grep -c '@gmail\.com$' .test.student.csv
+ ```
+3. Names of students in county 15
+ ```
+awk -F';' '$4 == 15 {print $2}' .test.student.csv
+ ```
+4. ID, name, and email for anyone named Olivia (case-insensitive, name field $2 only)
+ ```
+awk -F';' 'BEGIN{IGNORECASE=1} $2 ~ /olivia/ {print $1 ";" $2 ";" $6}' .test.student.csv
+ ```
+5. Phone numbers of students at school 50
+ ```
+awk -F';' '$5 == 50 {print $3}' .test.student.csv
+ ```
+6. Total students (no header line)
+ ```
+wc -l < .test.student.csv
+ ```
+7. Unique email domains
+ ```
+grep -o "@[^;]*".test.student.csv | sort -u
+```
+ 
+8. Students per domain, most popular first
+ ```
+grep -o "@[^;]*" .test.student.csv | sort | uniq -c | sort -nr
+ ```
+9. Five most common last names (last word of the name field)
+ ```
+cut -d';' -f2 .test.student.csv | awk '{print $NF}' | sort | uniq -c | sort -nr | head -5
+ ```
+- cut -d';' -f2 extracts the name field.
+
+- awk '{print $NF}' prints the last word of the name.
+
+- sort | uniq -c counts each last name.
+
+- sort -nr | head -5 shows the five most common.
+ 
+10. Students with no phone, and how many
+ ```
+grep -c ";;" .test.student.csv
+ ```
+ 
+11. County 21 and its schools
+```
+grep '^21;' .test.county.csv
+awk -F';' '$2 == 21' .test.school.csv
+ ```
+12. County with the most students
+```
+cut -d';' -f4 .test.student.csv | sort | uniq -c | sort -nr | head -1 | awk '{print "^"$2";"}' | grep -f /dev/stdin .test.county.csv
+```
+- cut -d';' -f4 keeps the county ID ($4) of each student.
+
+- sort | uniq -c | sort -nr | head -1 counts students per county and keeps the top line, e.g. 42 21.
+
+- awk '{print "^"$2";"}' turns the ID into a pattern, e.g. ^21;.
+
+- grep -f /dev/stdin .test.county.csv reads that pattern from the pipe and prints the matching county line, which gives you the county name.
+ 
+13. Any student whose school belongs to a different county? (expect none)
+ ```
+awk -F';' 'NR==FNR {s[$1]=$2; next} $4 != s[$5] {print; c++} END {print c+0 " mismatches"}' .test.school.csv .test.student.csv
+ ```
+- Last line should read 0 mismatches.

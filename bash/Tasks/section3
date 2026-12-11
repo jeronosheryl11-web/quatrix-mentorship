@@ -1,0 +1,28 @@
+## Section 3: sed basics (on .test.student.csv)
+ 
+- Fields: `ID;Name;Phone;CountyID;SchoolID;Email. [^;]*;` means "skip one field".
+ 
+1. IDs starting with 33
+```
+sed -n '/^33/p' .test.student.csv
+ ```
+2. County 22 and hyphens removed from the output
+ ```
+sed -n '/^[^;]*;[^;]*;[^;]*;22;/{s/-//g;p;}' .test.student.csv
+ ```
+3. No phone number `(;;)`
+```
+sed -n '/^[^;]*;[^;]*;;/p' .test.student.csv
+ ```
+4. No middle initial 
+ ```
+sed -n '/^[^;]*;[^ ;]* [^ ;]*;/p' .test.student.csv
+``` 
+5. County 21 with the apostrophe removed
+ ```
+sed -n "/^21;/s/'//p" .test.county.csv
+ ```
+6. Delete students without phone, count what remains
+ ```
+sed '/;;/d' .test.student.csv | wc -l
+ ```

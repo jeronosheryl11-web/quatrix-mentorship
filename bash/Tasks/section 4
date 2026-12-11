@@ -1,0 +1,80 @@
+ 
+## Section 4: File organization and navigation
+ 
+1.Create alphabetical subdirectories
+ ```
+mkdir .sampledata/{A-F,G-L,M-R,S-Z}
+``` 
+
+2. Move by first-name letter (the first name follows ID_)
+```
+mv .sampledata/????_[A-F]*.txt .sampledata/A-F/
+mv .sampledata/????_[G-L]*.txt .sampledata/G-L/
+mv .sampledata/????_[M-R]*.txt .sampledata/M-R/
+mv .sampledata/????_[S-Z]*.txt .sampledata/S-Z/
+```   
+   - `ls .sampledata/*.txt` - **should say: No such file**
+
+3. Move into A-F using `relative path` from current location.
+``` 
+cd ./A-F
+ ```
+4. List S-Z (from inside A-F)
+ ```
+ls ../S-Z
+``` 
+5. Restore everything, then delete the four empty folders
+ ```
+mv ../*/*.txt ..cd ..
+rmdir A-F G-L M-R S-Z
+ ```
+6. Last name Atieno AND a score in the seventies (7X.XXXX)
+ ```
+grep -lE ';7[0-9]\.[0-9]+' .sampledata/*_Atieno.txt
+ ```
+7. Gmail addresses
+ ```
+grep -l '@gmail\.com' .sampledata/*.txt
+ ```
+8. Rename Nate to Nathan in file names
+```
+ rename 's/Nate/Nathan/' *Nate*
+
+ ii. mv + loopfor f in .sampledata/*_Nate_*.txt; do    mv -- "$f" "${f/_Nate_/_Nathan_}"done
+ ```
+ 
+9. Rename Nate inside the files
+```
+sed -i 's/\Nate\/Nathan/g' .sampledata/*.txt .test.student.csv
+ ```
+10. Remove Joan but not Joanne
+ 
+`ls .sampledata/*_Joan_*.txt`                     **preview: the trailing "_" excludes Joanne**
+```
+rm ????_Joan_*.txt/.test.student.csv
+```  
+ - this remove joan 
+ 
+11. Go to .sampledata in one command
+```
+cd ~/Documents/git/mentor/.sampledata 
+```
+- **works from anywhere**
+ 
+ii. Go to the repo root in one command
+ ```
+cd ~/Documents/git/mentor
+ ```
+iii. Go home, several ways
+ ```
+cd ,cd ~ "$HOME" cd /home/<your-username>
+ ```
+iv. Preview files in .sampledata
+ ```
+ls ~/Documents/git/mentor/.sampledata 
+```
+ 
+v. Hierarchy in one command
+ ```
+tree ~/Documents/git/mentor
+ ```

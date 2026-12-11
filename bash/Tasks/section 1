@@ -1,0 +1,46 @@
+ 
+## Section 1: `ls` with wildcards only
+ 
+Run from inside `.sampledata` (`cd .sampledata`), or prefix paths with `.sampledata/`.
+ 
+**Building blocks:** `*` any run of characters, `?` exactly one, `[abc]`/`[a-f]` one from a set/range, `[!abc]` one not in the set, `{a,b}` list of alternatives (expanded by the shell before `ls` runs).
+ 
+|#|Task|Command|
+|---|---|---|
+|1|All .txt files|`ls *.txt`
+|2|ID 10 + any two digits...|`ls 10??_*.txt`|
+|3|ID starts 10, ends in 2 or 7|`ls 10?[27]_*.txt`|
+|4|ID 2000–2499|`ls 2[0-4]??_*.txt`|
+|5|ID 1050–1059 and first name starts with A|`ls 105?_A*.txt`|
+|6|ID ends in 0 or 5|`ls ???[05]_*.txt`|
+|7|First name starts with A or B|`ls ????_[AB]*.txt`|
+|8|First name starts N to Z|`ls ????_[N-Z]*.txt`
+|9|First name NOT starting A, B, C|`ls ????_[!ABC]*.txt`
+|10|Middle initial P or W|`ls ????_*_[PW]_*.txt`|
+|11|3rd ID digit is 2 and middle initial L|`ls ??2?_*_L_*.txt`|
+|12|First name starts J, ends n|`ls ????_J*n_*.txt`|
+|13|Last name ends with u|`ls *u.txt`|
+|14|Last name starts Ou or Ot|`ls ????_*_O[ut]*.txt`|
+|15|Nate or Zora, one command with braces|`ls ????_{Nate,Zora}_*.txt`|
+|16|Nate with ID starting 31|`ls 31??_Nate_*.txt`|
+**Notes:**
+ 
+- Joanne ends in e, so it is excluded. Because `*`can cross underscores, this is an approximation; eyeball the output.
+- The `_`before `O` forces the match to be on a name that is not the first field, so a first name like "Otieno" is not matched by accident.
+- Brace expansion ({Nate,Zora}) happens even when nothing matches, so ls prints matching files while reporting one "No such file" error per missing alternative.
+- `[A-F]` ranges can behave oddly in some locales (lowercase letters included). Names here start with capitals, so it is fine, but `LC_ALL=C` removes the doubt.
+ 
+**17. Which needed ?, [ ], { }?**
+ 
+- Needed `?` (exactly one character per ID digit): #2, #3, #4, #5, #6, #11, #16.
+- `*` would match any length and could run across the underscores.
+
+- Needed `[ ]`: Ranges and negation: question 4 (`[0-4]`), question 8 (`[N-Z]`), question 9 (`[!ABC]`), plus sets in questions 3,6,
+- Could be written with `{ }` instead: question 3 `(10?{2,7}_*)`, #6 `(???{0,5}_*)`, #7 `(????_{A,B}*)`, #10 `(????_*_{P,W}_*)`, #14 `({Ou,Ot})`. Not practical for ranges (#4, #8) or negation (#9).
+ 
+**18. Matches or misses students with no middle initial**
+ 
+- Question 7 `(????_[AB]*.txt)` matches students with and without a middle initial, because it only looks at the first name.
+- Question 10 `(????_*_[PW]_*.txt)` correctly misses every student with no initial: their name has only two fields, so there is no _P_ to find. Same for Question 11.
+Question 15 and 16 `(Nate_*)` match both kinds.
+- Question 13 `(*u.txt)` matches both, because it only looks at the end of the name.

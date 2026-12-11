@@ -1,0 +1,72 @@
+## Section 2: `grep` and `find`
+ 
+Paths below assume the files are in `.sampledata/` (run from the repo root).
+ 
+1. Contains "Mathematics" (case-sensitive)
+ ```
+grep -l "Mathematics" .sampledata/*.txt
+ ```
+2.Email ends with @hotmail.com
+```
+grep -l '@hotmail\.com$' .sampledata/*.txt
+ ```
+3. Line is exactly "CountyNum: 1" (-x = whole line must match)
+ ```
+grep -lx 'CountyNum: 1' .sampledata/*.txt | wc -l
+ ```
+4. Any subject scored 99 (99.xxxx); full paths 
+ ```
+grep -l ';99\.' "$PWD"/.sampledata/*.txt
+ ```
+5. Name Alice,in student (.txt)
+```
+grep -iw 'alice' .sampledata/*.txt
+``` 
+6. Modified in the last 24 hours
+ ```
+find  -type f -name '*.txt' -mmin -1440
+ ```
+7. Larger than 200 bytes
+ ```
+find .sampledata -name '*.txt' -size +200c
+ ```
+8. .csv files in current directory containing Nairobi (the test files are hidden)
+ ```
+grep -w 'Nairobi' .test.*.csv
+ ```
+9.IDs of students with Physics (filename starts with the ID)
+ ```
+grep -l "Physics" *.txt | xargs -r grep -Eo"[0-9]{4}"
+ ```
+10. Contains "Email:" AND the line "CountyNum: 5" (exactly 5, not 50)
+ ```
+grep -l 'Email:' .sampledata/*.txt | xargs grep -lx 'CountyNum: 5'
+ ```
+11. No phone number (empty Phone: line)
+ ```
+grep -H "Phone:$" .sampledata/*.txt
+ ```
+12. No scores at all: files WITHOUT any ";" (-L = files without a match)
+ ```
+grep -L ';' .sampledata/*.txt
+ ```
+13. No middle initial: name is exactly two words
+```
+grep -LE '^Name: [^ ]+ [A-Z]\. ' .sampledata/*.txt
+```
+ 
+14. Scored below 50 in any subject: one digit, or 0–4 then a digit
+ ```
+grep -HE ';([0-9]|[0-4][0-9])(\.[0-9]+)?$' .sampledata/*.txt
+``` 
+ 
+15. Murang'a and the shell's quote character
+ ```
+grep "Murang'a" .test.county.csv
+```
+ - **works: double quotes protect the apostrophe**
+ ```
+ grep Murang\'a .test.county.csv 
+ ```
+ - **works: backslash escapes the apostrophe**
+ 
