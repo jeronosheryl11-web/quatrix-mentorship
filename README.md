@@ -7,7 +7,7 @@ This repository contains my learing notes and answers as i work through this men
 |---|---|---|
 |Setup| [ Setup answers]( setup/README.md) | completed |
 | Markdown | [ Markdown](markdown/README.md) | completed |
-| Bash |[Bash answers](bash/README.md) |In progress |
+| Bash |[Bash answers](bash/README.md) |completed |
 
 ### Progress 
-I have complete the markdown and now i want to continue the bash module.
+I have completed the bash module  and now i want to begin the next module.
