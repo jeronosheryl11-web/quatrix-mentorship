@@ -1,0 +1,143 @@
+# vi/vim Editor  Notes
+- vi is a text editor that runs inside a terminal.
+- vim is a improved vi
+## 1.  vim modes
+|mode|use|
+|---|---|
+|Normal Mode|used for navigation and commands|
+|Insert Mode|used to type text|
+|Visual Mode|used to select text|
+|Command Mode|used to execute commands|
+- ### switch modes 
+1. `Esc` - Return to Normal mode.
+2. `i`,`o`,`A`,`O`,`I`,`a` - They enter Insert Mode.
+3. `v` - enter Visual mode
+4. `:` - enter the Command Mode
+## 2.Opening files
+- `vi file.txt`- when you want to open file and if it does not exist it will be created once you save.
+## 3. Moving the cursor
+|command|description|
+|---|---|
+|h|to move left|
+|j|used to move down|
+|k| used to move up|
+|l| used to move right|
+|w| move to the next word|
+|b| move to the previous word|
+|0| moves to the start of aline|
+|$|move to the end of a line|
+|(| position the cursor to the beginning of the current sentence|
+|)|position the cursor to the beginning of the next sentence|
+|{| moves a paragraph back|
+|}| moves a paragraph forward|
+|[[|moves a section back|
+|]]|moves a section forward|
+|gg|beginning of a file|
+|G| the end of a file|
+|ctrl + e|move screen down one line (without moving cursor)|
+|Ctrl + y|move screen up one line (without moving cursor)|
+|Ctrl + b|move screen up one page (cursor to last line)|
+|Ctrl + f|move screen down one page (cursor to first line)|
+|Ctrl + d| move cursor and screen down 1/2 page|
+|Ctrl + u|move cursor and screen up 1/2 page|
+- A number before a motion `5j` - moves five lines down.
+## 4. Insert Text
+|Command|Description|
+|---|---|
+|i|insert before the cursor|
+|I |insert at the beginning of the line|
+|a|insert (append) after the cursor|
+|A| insert (append) at the end of the line|
+|o|append (open) a new line below the current line|
+|O|append (open) a new line above the current line|
+|ea|insert (append) at the end of the word|
+|Ctrl + h|delete the character before the cursor during insert mode|
+|Ctrl + w|delete word before the cursor during insert mode|
+|Ctrl + j| add a line break at the cursor position during insert mode|
+|Ctrl + t|indent (move right) line one shiftwidth during insert mode|
+|Ctrl + d| de-indent (move left) line one shiftwidth during insert mode|
+|Ctrl + n|insert (auto-complete) next match before the cursor during insert mode|
+|Ctrl + p|insert (auto-complete) previous match before the cursor during insert mode|
+|Ctrl + rx |insert the contents of register x|
+|Ctrl + ox|- Temporarily enter normal mode to issue one normal-mode command x.|
+|Esc or Ctrl + c|exit insert mode|
+
+## 5. Save,Quit and line numbers.
+|Command|Description|
+|---|---|
+|:w|saves the file|
+|:w newname|saves the file under another name|
+|:q|quit|
+|:q!|quit without saving the changes|
+|:wq|saves and exit|
+|:x|save and exit|
+|zz| in normal  mode saves and exit|
+|zq|quit without saving the changes|
+|:wqa|save and quit on all tabs|
+|:set number| shows the number lines|
+|:set nonumber| hides the number lines|
+|:e otherfile| open another file|
+
+## 6. copying,pasting and deleting.
+|command|description|
+|---|---|
+|yy| (copy) a  currentline|
+|2yy |copy 2 lines|
+|yw|copy the characters of the word from the cursor position to the start of the next word|
+|yiw|copy word under the cursor|
+|yaw|copy word under the cursor and the space after or before it|
+|y$ or Y|yank (copy) to end of line|
+|p|paste the clipboard after cursor|
+|P |paste before cursor|
+|gp|paste the clipboard after cursor and leave cursor after the new text|
+|gP|paste before cursor and leave cursor after the new text|
+|x|delete the character under the cursor|
+|D|delete to the end of the line|
+|dd|delete (cut) a line|
+|2dd|delete (cut) 2 lines
+|dw |delete (cut) the characters of the word from the cursor position to the start of the next word|
+|diw|delete (cut) word under the cursor|
+|daw |delete (cut) word under the cursor and the space after or before it|
+|:3,5d|delete lines starting from 3 to 5|
+|:.,$d|From the current line to the end of the file|
+|:.,1d|From the current line to the beginning of the file|
+|:g/{pattern}/d|delete all lines containing pattern|
+|:g!/{pattern}/d|delete all lines not containing pattern|
+## 7. undo and redo
+|commands|description|
+|---|---|
+|u|undo|
+|Ctrl+r|redo|
+|.|repeat the last command|
+|U|restore last changed line|
+## 8. Text Editing
+|command|description|
+|---|---|
+|r|replace a single character.|
+|R|replace more than one character, until `ESC` is pressed.|
+|J|join line below to the current one with one space in between|
+|gJ|join line below to the current one without space in between|
+|gwip|reflow paragraph|
+|g~|switch case up to motion|
+|gu|change to lowercase up to motion|
+|gU|change to uppercase up to motion|
+|cc|change (replace) entire line|
+|c$ or C|change (replace) to the end of the line|
+|ciw|change (replace) entire word|
+|cw or ce|(replace) to the end of the word|
+|s|delete character and substitute text (same as cl)|
+|S|delete line and substitute text (same as cc)|
+|xp|transpose two letters (delete and paste)|
+## 9. searching and replacing
+|command|description|
+|---|---|
+|/pattern|search for pattern|
+|?pattern|search backward for pattern|
+|\vpattern|'very magic' pattern: non-alphanumeric characters are interpreted as special regex symbols (no escaping needed)|
+|n|repeat search in same direction|
+|N|repeat search in opposite direction|
+|:%s/old/new/g|replace all old with new throughout file|
+|:%s/old/new/gc|replace all old with new throughout file with confirmations|
+|:noh[lsearch]|remove highlighting of search matches|
+|*|searches for the word under the cursor|
+-  Add `c (/gc)`to be asked for confirmation on each one.
