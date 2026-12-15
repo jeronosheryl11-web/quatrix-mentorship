@@ -191,3 +191,27 @@
 
 8. display line numbers
 `:set number`
+
+## 12. Opening a protected file
+- This is a file owned by root
+`vi /etc/host` -opens fine and allows you to edit but `:w` -when savings fails with a permission error.
+- `:w !sudo tee %` -saves the file .
+- `sudo vi /etc/hosts`- open the file with administrator privileges
+allowing `:w` to work.
+
+## 13. swap files
+- A swap file is a temporary hidden file created by vim to help protect unsaved work `.swp`show up with `ls -a`
+
+- **swap files options**
+
+|option|function|
+|---|---|
+|R|recover unsaved work|
+|Q|quit|
+|D|delete the swap file|
+
+## 14. creating a vim configuration file(.vimrc)
+- `~/.vimrc` is a configuration file that allows you to customize vim.
+- `vi ~/.vimrc` this is how to open the file.
+- `source $VIMRUNTIME/defaults.vim` - this loads the default settings.
+
