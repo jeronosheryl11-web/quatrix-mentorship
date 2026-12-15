@@ -4,10 +4,10 @@
 ## 1.  vim modes
 |mode|use|
 |---|---|
-|Normal Mode|used for navigation and commands|
-|Insert Mode|used to type text|
-|Visual Mode|used to select text|
-|Command Mode|used to execute commands|
+|Normal Mode|used for navigating,deleting,coyping,pasting and commands|
+|Insert Mode|used to enter a file and modifying text|
+|Visual Mode|used to select text and lines|
+|Command Mode|used to save,quit,search and replace|
 - ### switch modes 
 1. `Esc` - Return to Normal mode.
 2. `i`,`o`,`A`,`O`,`I`,`a` - They enter Insert Mode.
@@ -141,3 +141,53 @@
 |:noh[lsearch]|remove highlighting of search matches|
 |*|searches for the word under the cursor|
 -  Add `c (/gc)`to be asked for confirmation on each one.
+## 10 Visual Mode
+1. `v`-enters the visual mode.
+2. Difference
+
+|command|description|
+|---|---|
+|v|used to select a character|
+|V(capital V)|used to select the entire line|
+|ctrl +v|enters the visual block mode which allows you to select a rectangular block of text|
+3. how to select a word,an entire line,multiple lines
+- To select a word or a characters:press `v` and move the cursor.
+- To select an entire line :press `V`.
+- To select multiple lines:press `v`,and the use `j` or`k` to extend solution.
+- `viw`-selects a word under the cursor.
+
+4. Delete and Copy
+
+|command|description|
+|---|---|
+|d|delete selected area|
+|y|copy selected text|
+
+5.how to exit visual mode.
+`Esc`
+
+## 11. Command-line mode
+1. how to enter command-line mode -
+`:`
+2. saving a file -
+`:w`
+
+3. exiting without saving the changes -
+`:q!`
+
+4. save and exit -`:wq`
+
+5. search for specific word - `/lifeboat`
+
+6. navigating between search results.
+
+|command|function|
+|---|--|
+|n|go to next search results|
+|N|go to previous search result|
+
+7. replacing a specific word through the file
+`:%s/lifeboat/moodle/g`
+
+8. display line numbers
+`:set number`
