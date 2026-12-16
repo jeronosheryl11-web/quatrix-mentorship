@@ -163,8 +163,26 @@
 |d|delete selected area|
 |y|copy selected text|
 
-5.how to exit visual mode.
+5. how to exit visual mode.
 `Esc`
+6. how to select multiple lines and indent them simultaneously
+- use `v` to enter visual mode and use `j` to move and press `>` to indent the selected lines.
+
+7. how to select a rectangular block of text and delete
+- `ctrl+v`- this allows you to enter the rectangular block visual mode and `d` deletes the selected block.
+8. how to replace selected text with new content
+- `v`- enter and select text in the visual mode and`c` to change the selected text.
+9. how to select he entire paragraph
+- `vip` -v -enters the visual mode
+ - i-means inside
+ - p- represents the paragraph
+10. selecting a text from the cursor to end of a line
+- `v$`
+11. copy a selected block.
+- `ctrl+v`- allows you to select a block.
+- `y`-used to copy the selected block
+- `p`-used to paste the copied block.
+
 
 ## 11. Command-line mode
 1. how to enter command-line mode -
@@ -191,6 +209,40 @@
 
 8. display line numbers
 `:set number`
+9. saving a file under different name
+- `:w newname`
+10. how to open another file without exiting the current vim
+- `:e filename.txt`
+11. how to switch between multiple open files
+- `:bn`- moves to the next file.
+- `:bp`-moves to the previous file
+- `:ls`-list open buffer
+- `:bd`- deletes the buffer
+12. how to execute a shell command
+- `:!command`
+13. how to replace a word only within specific range
+- `:10,20s/old/new/g`
+14. how to replace  a word in the current line
+- `:s/old/new/g`
+15. asking for confirmation before replacing
+- `:%s/old/new/gc` -%-means the entire file
+- c-means  confirmation
+16. searching a word while ignoring case sensitivity
+- `/word\c`
+17. searching for a word and highlighting
+all matching occurrences
+- `:set hlsearch`- enables search highlighting
+- `/word`-search for the word
+18. removing the search highlighting
+- `:nohlsearch`- removes the search highlighting
+19. sorting lines alphabetically
+- `:sort`
+20. display current file full path
+- `:echo expand('%:p')`
+21. how to set automatic indentation
+- `:set autoindent`
+22. how to run orexecute a sequence of vim commands on the command line
+- `vim -c ":%s/old/new/g" file.txt`
 
 ## 12. Opening a protected file
 - This is a file owned by root
