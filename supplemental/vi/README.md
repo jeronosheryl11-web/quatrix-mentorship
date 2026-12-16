@@ -63,83 +63,83 @@
 |Esc or Ctrl + c|exit insert mode|
 
 ## 5. Save,Quit and line numbers.
-|Command|Description|
-|---|---|
-|:w|saves the file|
-|:w newname|saves the file under another name|
-|:q|quit|
-|:q!|quit without saving the changes|
-|:wq|saves and exit|
-|:x|save and exit|
-|zz| in normal  mode saves and exit|
-|zq|quit without saving the changes|
-|:wqa|save and quit on all tabs|
-|:set number| shows the number lines|
-|:set nonumber| hides the number lines|
-|:e otherfile| open another file|
+|Command|Description|type of mode|
+|---|---|---|
+|:w|saves the file|command-line mode|
+|:w newname|saves the file under another name|command-line mode|
+|:q|quit|command-line mode|
+|:q!|quit without saving the changes|command-line mode|
+|:wq|saves and exit|command-line mode|
+|:x|save and exit |command-line mode|
+|zz|saves and exit|nomal mode|
+|zq|quit without saving the changes|normal mode|
+|:wqa|save and quit on all tabs|command-line mode|
+|:set number| shows the number lines|command-line mode|
+|:set nonumber| hides the number lines|command-line mode|
+|:e otherfile| open another file|command-line mode|
 
 ## 6. copying,pasting and deleting.
-|command|description|
-|---|---|
-|yy| (copy) a  currentline|
-|2yy |copy 2 lines|
-|yw|copy the characters of the word from the cursor position to the start of the next word|
-|yiw|copy word under the cursor|
-|yaw|copy word under the cursor and the space after or before it|
-|y$ or Y|yank (copy) to end of line|
-|p|paste the clipboard after cursor|
-|P |paste before cursor|
-|gp|paste the clipboard after cursor and leave cursor after the new text|
-|gP|paste before cursor and leave cursor after the new text|
-|x|delete the character under the cursor|
-|D|delete to the end of the line|
-|dd|delete (cut) a line|
+|command|description|type of mode|
+|---|---|---|
+|yy| (copy) a  currentline|normal mode|
+|2yy |copy 2 lines|normal mode|
+|yw|copy the characters of the word from the cursor position to the start of the next word|normal mode|
+|yiw|copy word under the cursor|normal mode|
+|yaw|copy word under the cursor and the space after or before it|normal mode|
+|y$ or Y|yank (copy) to end of line|normal mode|
+|p|paste the clipboard after cursor|normal mode|
+|P |paste before cursor|normal mode|
+|gp|paste the clipboard after cursor and leave cursor after the new text|normal mode|
+|gP|paste before cursor and leave cursor after the new text|normal mode|
+|x|delete the character under the cursor|normal mode|
+|D|delete to the end of the line|normal mode|
+|dd|delete (cut) a line|normal mode|
 |2dd|delete (cut) 2 lines
-|dw |delete (cut) the characters of the word from the cursor position to the start of the next word|
-|diw|delete (cut) word under the cursor|
-|daw |delete (cut) word under the cursor and the space after or before it|
-|:3,5d|delete lines starting from 3 to 5|
-|:.,$d|From the current line to the end of the file|
-|:.,1d|From the current line to the beginning of the file|
-|:g/{pattern}/d|delete all lines containing pattern|
-|:g!/{pattern}/d|delete all lines not containing pattern|
+|dw |delete (cut) the characters of the word from the cursor position to the start of the next word|normal mode|
+|diw|delete (cut) word under the cursor|normal mode|
+|daw |delete (cut) word under the cursor and the space after or before it|normal mode|
+|:3,5d|delete lines starting from 3 to 5|command-line mode|
+|:.,$d|From the current line to the end of the file|command-line mode|
+|:.,1d|From the current line to the beginning of the file|command-line mode|
+|:g/{pattern}/d|delete all lines containing pattern|command-line mode|
+|:g!/{pattern}/d|delete all lines not containing pattern|command-line mode|
 ## 7. undo and redo
-|commands|description|
-|---|---|
-|u|undo|
-|Ctrl+r|redo|
-|.|repeat the last command|
-|U|restore last changed line|
+|commands|description|type of mode|
+|---|---|---|
+|u|undo|normal mode|
+|Ctrl+r|redo|normal mode|
+|.|repeat the last command|normal mode|
+|U|restore last changed line|normal mode|
 ## 8. Text Editing
-|command|description|
-|---|---|
-|r|replace a single character.|
-|R|replace more than one character, until `ESC` is pressed.|
-|J|join line below to the current one with one space in between|
-|gJ|join line below to the current one without space in between|
-|gwip|reflow paragraph|
-|g~|switch case up to motion|
-|gu|change to lowercase up to motion|
-|gU|change to uppercase up to motion|
-|cc|change (replace) entire line|
-|c$ or C|change (replace) to the end of the line|
-|ciw|change (replace) entire word|
-|cw or ce|(replace) to the end of the word|
-|s|delete character and substitute text (same as cl)|
-|S|delete line and substitute text (same as cc)|
-|xp|transpose two letters (delete and paste)|
+|command|description|type of mode|
+|---|---|---|
+|r|replace a single character.|normal mode|
+|R|replace more than one character, until `ESC` is pressed.|normal mode|
+|J|join line below to the current one with one space in between|normal mode|
+|gJ|join line below to the current one without space in between|normal mode|
+|gwip|reflow paragraph|normal mode|
+|g~|switch case up to motion|normal mode|
+|gu|change to lowercase up to motion|normal mode|
+|gU|change to uppercase up to motion|normal mode|
+|cc|change (replace) entire line|normal mode|
+|c$ or C|change (replace) to the end of the line|normal mode|
+|ciw|change (replace) entire word|norml mode|
+|cw or ce|(replace) to the end of the word|normal mode|
+|s|delete character and substitute text (same as cl)|normal mode|
+|S|delete line and substitute text (same as cc)|normal modee|
+|xp|transpose two letters (delete and paste)|normal mode|
 ## 9. searching and replacing
-|command|description|
-|---|---|
-|/pattern|search for pattern|
-|?pattern|search backward for pattern|
-|\vpattern|'very magic' pattern: non-alphanumeric characters are interpreted as special regex symbols (no escaping needed)|
-|n|repeat search in same direction|
-|N|repeat search in opposite direction|
-|:%s/old/new/g|replace all old with new throughout file|
-|:%s/old/new/gc|replace all old with new throughout file with confirmations|
-|:noh[lsearch]|remove highlighting of search matches|
-|*|searches for the word under the cursor|
+|command|description|type of mode|
+|---|---|---|
+|/pattern|search for pattern|normal mode|
+|?pattern|search backward for pattern|normal mode|
+|\vpattern|'very magic' pattern: non-alphanumeric characters are interpreted as special regex symbols (no escaping needed)|normal mode|
+|n|repeat search in same direction|normal mode|
+|N|repeat search in opposite direction|normal mode|
+|:%s/old/new/g|replace all old with new throughout file|command-line mode|
+|:%s/old/new/gc|replace all old with new throughout file with confirmations|command-line mode|
+|:noh[lsearch]|remove highlighting of search matches|command-line mode|
+|*|searches for the word under the cursor|command-line mode|
 -  Add `c (/gc)`to be asked for confirmation on each one.
 ## 10 Visual Mode
 1. `v`-enters the visual mode.
