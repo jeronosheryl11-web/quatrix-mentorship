@@ -532,6 +532,27 @@ Copy a directory:
 ```
 scp -r folder/ username@192.168.1.10:/home/username/
 ```
+### the `rsync`- copies and synchronizes folders, transferring only what changed,
+|options|meaning|
+|---|---|
+|-a| preserves permissions and times|
+|-v| verbose. displays details of what is being transferred|
+|-av| combines the archive mode and the verbose|
+- `rsync -av ~/Documents/ user@server:/backups/documents/`
+### the `ssh`- secure shell
+- `ssh`- securely log in to a remote machine
+
+|options|meaning|
+|---|---|
+|-L|forwards a local port to a remote port|
+|-N| runs no remote command (port forwarding only)|
+|-f| sends ssh to the background|
+|-T|disables pseudo-terminal allocation|
+|-q| quiet mode.|
+
+#### `ssh-keygen`
+- generates `ssh` in pairs `~/.ssh`
+- `ssh-keygen -t ed25519`- creates `id_ed25519`
 
 ## 13. Pipes, Wildcards, and Redirection
 
